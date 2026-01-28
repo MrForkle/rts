@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://k602eakjvsn"]
+
+[ext_resource type="PackedScene" uid="uid://cxxubg645763m" path="res://units/base_unit.tscn" id="1_x4i8g"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_udx1v"]
+
+[node name="grunt" type="Node3D"]
+
+[node name="base_unit" parent="." instance=ExtResource("1_x4i8g")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="base_unit"]
+mesh = SubResource("CapsuleMesh_udx1v")
