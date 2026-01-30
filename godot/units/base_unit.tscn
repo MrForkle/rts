@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://cxxubg645763m"]
-
-[node name="base_unit" type="Node3D"]
-
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]

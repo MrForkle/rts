@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwwsvbphgevmw"]
+
+[ext_resource type="Script" uid="uid://dgbw061awkmh7" path="res://buildings/player_buildings/training_camp.gd" id="1_35biu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22a1e"]
+size = Vector3(3, 2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b1bav"]
+size = Vector3(3, 2, 3)
+
+[node name="training_camp" type="StaticBody3D"]
+script = ExtResource("1_35biu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_22a1e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_b1bav")
+
+[node name="spawnpoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.0680847)
