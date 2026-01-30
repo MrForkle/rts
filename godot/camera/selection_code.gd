@@ -2,8 +2,6 @@ extends Control
 
 @export var selection_box_color = Color(0.811, 0.833, 0.828, 0.3)
 @onready var camera := get_parent().get_parent().get_node("Camera3D")
-@onready var selection_collision_shape := get_parent().get_parent().get_node("Camera3D/Area3D/CollisionShape3D")
-@onready var selection_area3D := get_parent().get_parent().get_node("Camera3D/Area3D")
 var dragging = false
 var start_pos: Vector2
 var end_pos: Vector2
