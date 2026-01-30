@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://k602eakjvsn"]
+
+[ext_resource type="Script" uid="uid://ct5gst1d8ae3d" path="res://units/grunt/grunt.gd" id="1_x4i8g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_udx1v"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_udx1v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4i8g"]
+albedo_color = Color(0.28823128, 0.28823128, 0.28823125, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_udx1v"]
+material = SubResource("StandardMaterial3D_x4i8g")
+inner_radius = 0.8
+
+[node name="grunt" type="RigidBody3D" unique_id=207045024 groups=["units"]]
+collision_layer = 3
+collision_mask = 3
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_x4i8g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=159292519]
+shape = SubResource("CapsuleShape3D_udx1v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1132879031]
+mesh = SubResource("CapsuleMesh_udx1v")
+skeleton = NodePath("")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=900465239]
+path_height_offset = -0.5
+avoidance_priority = 0.3
+
+[node name="selection_ring" type="MeshInstance3D" parent="." unique_id=1026674825]
+transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, -0.99340415, 0)
+visible = false
+mesh = SubResource("TorusMesh_udx1v")

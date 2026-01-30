@@ -45,28 +45,10 @@ func select_bodies():
 		return
 	
 	for unit in get_tree().get_nodes_in_group("selected"):
-		unit.remove_from_group("selected")
-	
-	var selection_box2d_points := []
-	selection_box2d_points.append(selection_rect.position)
-	selection_box2d_points.append(selection_rect.position + Vector2(selection_rect.size.x,0))
-	selection_box2d_points.append(selection_rect.position + Vector2(0,selection_rect.size.y))
-	selection_box2d_points.append(selection_rect.end)
-	
-	var new_selction_box3D_points := []
-	for point in selection_box2d_points:
-		new_selction_box3D_points.append(camera.project_ray_normal(point)*1000)
+		unit.deselect()
 		
-	
-	for point in range(len(new_selction_box3D_points)):
-		new_selction_box3D_points[point] = camera.to_local(new_selction_box3D_points[point])
-	
-	print(new_selction_box3D_points)
-	
-	for i in range(len(new_selction_box3D_points)):
-		selection_collision_shape.shape.points[i+1] = new_selction_box3D_points[i]
-	print(selection_collision_shape.shape.points)
-	
-	for body in selection_area3D.get_overlapping_bodies():
-		if body.is_in_group("units"):
-			body.select()
+	for unit in get_tree().get_nodes_in_group("units"):
+		var world_pos = unit.global_transform.origin
+		var screen_pos = camera. unproject_position(world_pos)
+		if selection_rect.has_point(screen_pos):
+			unit.select()

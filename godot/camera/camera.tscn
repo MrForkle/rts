@@ -1,45 +1,35 @@
-[gd_scene load_steps=5 format=3 uid="uid://cag3r0bbylbaj"]
+[gd_scene format=3 uid="uid://cag3r0bbylbaj"]
 
 [ext_resource type="Script" uid="uid://b6v1g1w3586cm" path="res://camera/camera.gd" id="1_qqjab"]
 [ext_resource type="Script" uid="uid://cwhl8jq7ui0i0" path="res://camera/selection_code.gd" id="2_diie0"]
 [ext_resource type="Script" uid="uid://bx6a06ffl45os" path="res://camera/camera_3d.gd" id="2_qqjab"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qqjab"]
-points = PackedVector3Array(0, 0, -0.1, 5, 5, -10, -5, -5, -10, 5, -5, -10, -5, 5, -10)
-
-[node name="Camera" type="Node3D"]
+[node name="Camera" type="Node3D" unique_id=2104226257]
 script = ExtResource("1_qqjab")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=903383231]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 7.5, 7.5)
 current = true
 script = ExtResource("2_qqjab")
 
-[node name="Area3D" type="Area3D" parent="Camera3D"]
-collision_layer = 2
-collision_mask = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Area3D"]
-shape = SubResource("ConvexPolygonShape3D_qqjab")
-
-[node name="RayCast3D" type="RayCast3D" parent="."]
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=687916567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100, 0)
 target_position = Vector3(0, -200, 0)
 collision_mask = 2147483648
 
-[node name="movement_target" type="Node3D" parent="."]
+[node name="movement_target" type="Node3D" parent="." unique_id=1027702949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129583229]
 
-[node name="Control" type="Control" parent="CanvasLayer"]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=859373862]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_diie0")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1912380922]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
