@@ -21,5 +21,7 @@ func _process(delta: float) -> void:
 		rotation.y += 1*delta*rotate_speed
 	if Input.is_action_pressed("rotate_right"):
 		rotation.y += -1*delta*rotate_speed
+	
+#moves the focus point to be on the highest point above it and makes sure the camera is looking at it
 	position.y = get_node("RayCast3D").get_collision_point().y
 	$Camera3D.look_at(position)

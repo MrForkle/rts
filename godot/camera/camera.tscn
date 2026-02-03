@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b6v1g1w3586cm" path="res://camera/camera.gd" id="1_qqjab"]
 [ext_resource type="Script" uid="uid://cwhl8jq7ui0i0" path="res://camera/selection_code.gd" id="2_diie0"]
 [ext_resource type="Script" uid="uid://bx6a06ffl45os" path="res://camera/camera_3d.gd" id="2_qqjab"]
+[ext_resource type="Script" uid="uid://dm4bgt6pdfw1p" path="res://camera/units_selected_box.gd" id="4_fpb5e"]
 
 [node name="Camera" type="Node3D" unique_id=2104226257]
 script = ExtResource("1_qqjab")
@@ -22,14 +23,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2129583229]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=859373862]
+[node name="selection_box" type="Control" parent="CanvasLayer" unique_id=859373862]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_diie0")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1912380922]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/selection_box" unique_id=1912380922]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="hud" type="Control" parent="CanvasLayer" unique_id=530463736]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="units_selected_box" type="PanelContainer" parent="CanvasLayer/hud" unique_id=377661051]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 780.0
+offset_right = -1620.0
+grow_vertical = 0
+script = ExtResource("4_fpb5e")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/hud/units_selected_box" unique_id=1722301436]
+layout_mode = 2
+
+[node name="actions" type="Control" parent="CanvasLayer/hud" unique_id=1130801297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/hud/actions" unique_id=1019459438]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/hud/actions/PanelContainer" unique_id=693474220]
+layout_mode = 2

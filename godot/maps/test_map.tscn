@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cag3r0bbylbaj" path="res://camera/camera.tscn" id="1_6slyc"]
 [ext_resource type="PackedScene" uid="uid://drutlhh4ocpcb" path="res://maps/map_assets/building.tscn" id="2_b71ab"]
+[ext_resource type="PackedScene" uid="uid://cwwsvbphgevmw" path="res://buildings/player_buildings/training_camp.tscn" id="3_42yok"]
 [ext_resource type="PackedScene" uid="uid://k602eakjvsn" path="res://units/grunt/grunt.tscn" id="3_pwco0"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_b71ab"]
@@ -20,6 +21,7 @@ polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(2, 0, 3), PackedInt32Arr
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="external_environment" unique_id=540956045]
 transform = Transform3D(1, 0, 0, 0, 0.53244793, 0.8464629, 0, -0.8464629, 0.53244793, 0, 0, 0)
+light_energy = 0.9
 
 [node name="internal_environment" type="Node3D" parent="." unique_id=1651563509]
 
@@ -41,197 +43,204 @@ skeleton = NodePath("../../../..")
 
 [node name="buildings" type="Node3D" parent="internal_environment/NavigationRegion3D" unique_id=2041252983]
 
-[node name="building" parent="internal_environment/NavigationRegion3D/buildings" unique_id=379498641 instance=ExtResource("2_b71ab")]
+[node name="map_buildings" type="Node3D" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2002075263]
+
+[node name="building" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=379498641 instance=ExtResource("2_b71ab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.646051, 0, -10.661297)
 
-[node name="building2" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1905865520 instance=ExtResource("2_b71ab")]
+[node name="building2" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1905865520 instance=ExtResource("2_b71ab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2560005, 0, -9.491154)
 
-[node name="building3" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1564188099 instance=ExtResource("2_b71ab")]
+[node name="building3" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1564188099 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.63489234, 0, -0.77260065, 0, 1, 0, 0.77260065, 0, 0.63489234, -9.138981, 0, -3.1952758)
 
-[node name="building4" parent="internal_environment/NavigationRegion3D/buildings" unique_id=181986679 instance=ExtResource("2_b71ab")]
+[node name="building4" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=181986679 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.63489234, 0, -0.77260065, 0, 1, 0, 0.77260065, 0, 0.63489234, 0.6879487, 0, 10.606176)
 
-[node name="building5" parent="internal_environment/NavigationRegion3D/buildings" unique_id=357223848 instance=ExtResource("2_b71ab")]
+[node name="building5" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=357223848 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.41216645, 0, 0.91110855, 0, 1, 0, -0.91110855, 0, -0.41216645, 7.6076717, 0, 11.285296)
 
-[node name="building6" parent="internal_environment/NavigationRegion3D/buildings" unique_id=645930406 instance=ExtResource("2_b71ab")]
+[node name="building6" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=645930406 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.41216645, 0, 0.91110855, 0, 1, 0, -0.91110855, 0, -0.41216645, 1.7073402, 0, -4.596602)
 
-[node name="building7" parent="internal_environment/NavigationRegion3D/buildings" unique_id=277396059 instance=ExtResource("2_b71ab")]
+[node name="building7" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=277396059 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.44224173, 0, 0.89689577, 0, 1, 0, -0.89689577, 0, 0.44224173, 14.613196, 0, 8.657166)
 
-[node name="building8" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1824750539 instance=ExtResource("2_b71ab")]
+[node name="building8" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1824750539 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.44224173, 0, 0.89689577, 0, 1, 0, -0.89689577, 0, 0.44224173, 23.137487, 0, -5.98473)
 
-[node name="building9" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1642211704 instance=ExtResource("2_b71ab")]
+[node name="building9" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1642211704 instance=ExtResource("2_b71ab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.195639, 0, -4.205319)
 
-[node name="building10" parent="internal_environment/NavigationRegion3D/buildings" unique_id=997319544 instance=ExtResource("2_b71ab")]
+[node name="building10" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=997319544 instance=ExtResource("2_b71ab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.09769, 0, -3.0351758)
 
-[node name="building11" parent="internal_environment/NavigationRegion3D/buildings" unique_id=970281766 instance=ExtResource("2_b71ab")]
+[node name="building11" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=970281766 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.63489234, 0, -0.77260065, 0, 1, 0, 0.77260065, 0, 0.63489234, 7.702709, 0, 3.2607021)
 
-[node name="building12" parent="internal_environment/NavigationRegion3D/buildings" unique_id=970395582 instance=ExtResource("2_b71ab")]
+[node name="building12" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=970395582 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.63489234, 0, -0.77260065, 0, 1, 0, 0.77260065, 0, 0.63489234, 17.529638, 0, 17.062155)
 
-[node name="building13" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2021431158 instance=ExtResource("2_b71ab")]
+[node name="building13" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2021431158 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.41216645, 0, 0.91110855, 0, 1, 0, -0.91110855, 0, -0.41216645, 24.449362, 0, 17.741274)
 
-[node name="building14" parent="internal_environment/NavigationRegion3D/buildings" unique_id=969941555 instance=ExtResource("2_b71ab")]
+[node name="building14" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=969941555 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.41216645, 0, 0.91110855, 0, 1, 0, -0.91110855, 0, -0.41216645, 18.54903, 0, 1.859376)
 
-[node name="building15" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2067937463 instance=ExtResource("2_b71ab")]
+[node name="building15" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2067937463 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.44224173, 0, 0.89689577, 0, 1, 0, -0.89689577, 0, 0.44224173, 31.454887, 0, 15.113144)
 
-[node name="building16" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1478708856 instance=ExtResource("2_b71ab")]
+[node name="building16" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1478708856 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.44224173, 0, 0.89689577, 0, 1, 0, -0.89689577, 0, 0.44224173, 39.97918, 0, 0.47124815)
 
-[node name="building17" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1193655552 instance=ExtResource("2_b71ab")]
+[node name="building17" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1193655552 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.95939773, 0, -0.28205675, 0, 1, 0, 0.28205675, 0, -0.95939773, 4.6930065, 0, 41.00167)
 
-[node name="building18" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2035750964 instance=ExtResource("2_b71ab")]
+[node name="building18" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2035750964 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.95939773, 0, -0.28205675, 0, 1, 0, 0.28205675, 0, -0.95939773, -11.85283, 0, 44.646378)
 
-[node name="building19" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1204416936 instance=ExtResource("2_b71ab")]
+[node name="building19" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1204416936 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.82703143, 0, 0.5621556, 0, 1, 0, -0.5621556, 0, -0.82703143, 3.0600815, 0, 33.699753)
 
-[node name="building20" parent="internal_environment/NavigationRegion3D/buildings" unique_id=306771191 instance=ExtResource("2_b71ab")]
+[node name="building20" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=306771191 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.82703143, 0, 0.5621556, 0, 1, 0, -0.5621556, 0, -0.82703143, -10.260647, 0, 23.230423)
 
-[node name="building21" parent="internal_environment/NavigationRegion3D/buildings" unique_id=615786588 instance=ExtResource("2_b71ab")]
+[node name="building21" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=615786588 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.652416, 0, -0.75786126, 0, 1, 0, 0.75786126, 0, 0.652416, -17.090961, 0, 24.53063)
 
-[node name="building22" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1932213986 instance=ExtResource("2_b71ab")]
+[node name="building22" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1932213986 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.652416, 0, -0.75786126, 0, 1, 0, 0.75786126, 0, 0.652416, -6.9506016, 0, 38.10346)
 
-[node name="building23" parent="internal_environment/NavigationRegion3D/buildings" unique_id=353483360 instance=ExtResource("2_b71ab")]
+[node name="building23" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=353483360 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.17131022, 0, -0.98521703, 0, 1, 0, 0.98521703, 0, -0.17131022, -23.070766, 0, 29.028008)
 
-[node name="building24" parent="internal_environment/NavigationRegion3D/buildings" unique_id=902690334 instance=ExtResource("2_b71ab")]
+[node name="building24" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=902690334 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.17131022, 0, -0.98521703, 0, 1, 0, 0.98521703, 0, -0.17131022, -27.119106, 0, 45.479744)
 
-[node name="building25" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1579498148 instance=ExtResource("2_b71ab")]
+[node name="building25" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1579498148 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.95939773, 0, -0.28205675, 0, 1, 0, 0.28205675, 0, -0.95939773, -13.285824, 0, 39.55813)
 
-[node name="building26" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1394630996 instance=ExtResource("2_b71ab")]
+[node name="building26" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1394630996 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.95939773, 0, -0.28205675, 0, 1, 0, 0.28205675, 0, -0.95939773, -29.831661, 0, 43.202835)
 
-[node name="building27" parent="internal_environment/NavigationRegion3D/buildings" unique_id=932992925 instance=ExtResource("2_b71ab")]
+[node name="building27" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=932992925 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.82703143, 0, 0.5621556, 0, 1, 0, -0.5621556, 0, -0.82703143, -14.918751, 0, 32.256214)
 
-[node name="building28" parent="internal_environment/NavigationRegion3D/buildings" unique_id=202790773 instance=ExtResource("2_b71ab")]
+[node name="building28" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=202790773 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.82703143, 0, 0.5621556, 0, 1, 0, -0.5621556, 0, -0.82703143, -28.239477, 0, 21.786884)
 
-[node name="building29" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1978469018 instance=ExtResource("2_b71ab")]
+[node name="building29" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1978469018 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.652416, 0, -0.75786126, 0, 1, 0, 0.75786126, 0, 0.652416, -35.069794, 0, 23.087093)
 
-[node name="building30" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1885270599 instance=ExtResource("2_b71ab")]
+[node name="building30" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1885270599 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.652416, 0, -0.75786126, 0, 1, 0, 0.75786126, 0, 0.652416, -24.929432, 0, 36.65992)
 
-[node name="building31" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2016613635 instance=ExtResource("2_b71ab")]
+[node name="building31" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2016613635 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.17131022, 0, -0.98521703, 0, 1, 0, 0.98521703, 0, -0.17131022, -41.049595, 0, 27.584469)
 
-[node name="building32" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1815967928 instance=ExtResource("2_b71ab")]
+[node name="building32" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1815967928 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.17131022, 0, -0.98521703, 0, 1, 0, 0.98521703, 0, -0.17131022, -45.09794, 0, 44.0362)
 
-[node name="building33" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2004041396 instance=ExtResource("2_b71ab")]
+[node name="building33" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2004041396 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.31314722, 0, -0.9497046, 0, 1, 0, 0.9497046, 0, 0.31314722, -24.921421, 0, -36.613686)
 
-[node name="building34" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2093739064 instance=ExtResource("2_b71ab")]
+[node name="building34" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2093739064 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.31314722, 0, -0.9497046, 0, 1, 0, 0.9497046, 0, 0.31314722, -20.73988, 0, -20.195301)
 
-[node name="building35" parent="internal_environment/NavigationRegion3D/buildings" unique_id=463303300 instance=ExtResource("2_b71ab")]
+[node name="building35" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=463303300 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.53492755, 0, -0.8448978, 0, 1, 0, 0.8448978, 0, -0.53492755, -32.166298, 0, -34.74386)
 
-[node name="building36" parent="internal_environment/NavigationRegion3D/buildings" unique_id=720825302 instance=ExtResource("2_b71ab")]
+[node name="building36" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=720825302 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.53492755, 0, -0.8448978, 0, 1, 0, 0.8448978, 0, -0.53492755, -42.196323, 0, -21.089289)
 
-[node name="building37" parent="internal_environment/NavigationRegion3D/buildings" unique_id=319776469 instance=ExtResource("2_b71ab")]
+[node name="building37" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=319776469 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.7362153, 0, 0.67674756, 0, 1, 0, -0.67674756, 0, 0.7362153, -40.674393, 0, -14.304934)
 
-[node name="building38" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2045287103 instance=ExtResource("2_b71ab")]
+[node name="building38" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2045287103 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.7362153, 0, 0.67674756, 0, 1, 0, -0.67674756, 0, 0.7362153, -27.438955, 0, -24.881878)
 
-[node name="building39" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1167140314 instance=ExtResource("2_b71ab")]
+[node name="building39" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1167140314 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.99027276, 0, -0.13913858, 0, 1, 0, 0.13913858, 0, 0.99027276, -35.984684, 0, -8.474745)
 
-[node name="building40" parent="internal_environment/NavigationRegion3D/buildings" unique_id=444531437 instance=ExtResource("2_b71ab")]
+[node name="building40" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=444531437 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.99027276, 0, -0.13913858, 0, 1, 0, 0.13913858, 0, 0.99027276, -19.409853, 0, -4.964258)
 
-[node name="building41" parent="internal_environment/NavigationRegion3D/buildings" unique_id=489570259 instance=ExtResource("2_b71ab")]
+[node name="building41" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=489570259 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.31314722, 0, -0.9497046, 0, 1, 0, 0.9497046, 0, 0.31314722, -25.778765, 0, -18.597382)
 
-[node name="building42" parent="internal_environment/NavigationRegion3D/buildings" unique_id=739068544 instance=ExtResource("2_b71ab")]
+[node name="building42" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=739068544 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.31314722, 0, -0.9497046, 0, 1, 0, 0.9497046, 0, 0.31314722, -21.597225, 0, -2.178999)
 
-[node name="building43" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1113843861 instance=ExtResource("2_b71ab")]
+[node name="building43" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1113843861 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.53492755, 0, -0.8448978, 0, 1, 0, 0.8448978, 0, -0.53492755, -33.02364, 0, -16.727554)
 
-[node name="building44" parent="internal_environment/NavigationRegion3D/buildings" unique_id=231491390 instance=ExtResource("2_b71ab")]
+[node name="building44" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=231491390 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.53492755, 0, -0.8448978, 0, 1, 0, 0.8448978, 0, -0.53492755, -43.053665, 0, -3.0729885)
 
-[node name="building45" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1487285090 instance=ExtResource("2_b71ab")]
+[node name="building45" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1487285090 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.7362153, 0, 0.67674756, 0, 1, 0, -0.67674756, 0, 0.7362153, -41.531734, 0, 3.7113686)
 
-[node name="building46" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2045113178 instance=ExtResource("2_b71ab")]
+[node name="building46" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2045113178 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.7362153, 0, 0.67674756, 0, 1, 0, -0.67674756, 0, 0.7362153, -28.296297, 0, -6.865576)
 
-[node name="building47" parent="internal_environment/NavigationRegion3D/buildings" unique_id=2044572978 instance=ExtResource("2_b71ab")]
+[node name="building47" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=2044572978 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.99027276, 0, -0.13913858, 0, 1, 0, 0.13913858, 0, 0.99027276, -36.84203, 0, 9.541555)
 
-[node name="building48" parent="internal_environment/NavigationRegion3D/buildings" unique_id=366246093 instance=ExtResource("2_b71ab")]
+[node name="building48" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=366246093 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.99027276, 0, -0.13913858, 0, 1, 0, 0.13913858, 0, 0.99027276, -20.267197, 0, 13.052046)
 
-[node name="building49" parent="internal_environment/NavigationRegion3D/buildings" unique_id=439121427 instance=ExtResource("2_b71ab")]
+[node name="building49" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=439121427 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.9710676, 0, 0.23880464, 0, 1, 0, -0.23880464, 0, 0.9710676, -8.142298, 0, -37.194534)
 
-[node name="building50" parent="internal_environment/NavigationRegion3D/buildings" unique_id=955373016 instance=ExtResource("2_b71ab")]
+[node name="building50" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=955373016 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.9710676, 0, 0.23880464, 0, 1, 0, -0.23880464, 0, 0.9710676, 8.550175, 0, -40.094536)
 
-[node name="building51" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1265607583 instance=ExtResource("2_b71ab")]
+[node name="building51" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1265607583 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.8010239, 0, -0.59863216, 0, 1, 0, 0.59863216, 0, 0.8010239, -6.838043, 0, -29.826807)
 
-[node name="building52" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1743555612 instance=ExtResource("2_b71ab")]
+[node name="building52" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1743555612 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.8010239, 0, -0.59863216, 0, 1, 0, 0.59863216, 0, 0.8010239, 6.0004206, 0, -18.771381)
 
-[node name="building53" parent="internal_environment/NavigationRegion3D/buildings" unique_id=532033094 instance=ExtResource("2_b71ab")]
+[node name="building53" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=532033094 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.6178185, 0, 0.7863208, 0, 1, 0, -0.7863208, 0, -0.6178185, 12.882116, 0, -19.76437)
 
-[node name="building54" parent="internal_environment/NavigationRegion3D/buildings" unique_id=932337059 instance=ExtResource("2_b71ab")]
+[node name="building54" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=932337059 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.6178185, 0, 0.7863208, 0, 1, 0, -0.7863208, 0, -0.6178185, 3.3598242, 0, -33.77774)
 
-[node name="building55" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1089224427 instance=ExtResource("2_b71ab")]
+[node name="building55" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1089224427 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.21526374, 0, 0.97655576, 0, 1, 0, -0.97655576, 0, 0.21526374, 19.057346, 0, -23.989416)
 
-[node name="building56" parent="internal_environment/NavigationRegion3D/buildings" unique_id=662135888 instance=ExtResource("2_b71ab")]
+[node name="building56" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=662135888 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.21526374, 0, 0.97655576, 0, 1, 0, -0.97655576, 0, 0.21526374, 23.838455, 0, -40.243324)
 
-[node name="building57" parent="internal_environment/NavigationRegion3D/buildings" unique_id=703099279 instance=ExtResource("2_b71ab")]
+[node name="building57" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=703099279 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.9710676, 0, 0.23880464, 0, 1, 0, -0.23880464, 0, 0.9710676, 9.753841, 0, -34.947212)
 
-[node name="building58" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1941270452 instance=ExtResource("2_b71ab")]
+[node name="building58" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1941270452 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.9710676, 0, 0.23880464, 0, 1, 0, -0.23880464, 0, 0.9710676, 26.446312, 0, -37.847214)
 
-[node name="building59" parent="internal_environment/NavigationRegion3D/buildings" unique_id=427462546 instance=ExtResource("2_b71ab")]
+[node name="building59" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=427462546 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.8010239, 0, -0.59863216, 0, 1, 0, 0.59863216, 0, 0.8010239, 11.058094, 0, -27.57949)
 
-[node name="building60" parent="internal_environment/NavigationRegion3D/buildings" unique_id=685086116 instance=ExtResource("2_b71ab")]
+[node name="building60" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=685086116 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.8010239, 0, -0.59863216, 0, 1, 0, 0.59863216, 0, 0.8010239, 23.896557, 0, -16.524063)
 
-[node name="building61" parent="internal_environment/NavigationRegion3D/buildings" unique_id=313013774 instance=ExtResource("2_b71ab")]
+[node name="building61" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=313013774 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.6178185, 0, 0.7863208, 0, 1, 0, -0.7863208, 0, -0.6178185, 30.778255, 0, -17.517056)
 
-[node name="building62" parent="internal_environment/NavigationRegion3D/buildings" unique_id=1321716958 instance=ExtResource("2_b71ab")]
+[node name="building62" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=1321716958 instance=ExtResource("2_b71ab")]
 transform = Transform3D(-0.6178185, 0, 0.7863208, 0, 1, 0, -0.7863208, 0, -0.6178185, 21.255962, 0, -31.530424)
 
-[node name="building63" parent="internal_environment/NavigationRegion3D/buildings" unique_id=755059039 instance=ExtResource("2_b71ab")]
+[node name="building63" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=755059039 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.21526374, 0, 0.97655576, 0, 1, 0, -0.97655576, 0, 0.21526374, 36.953484, 0, -21.742098)
 
-[node name="building64" parent="internal_environment/NavigationRegion3D/buildings" unique_id=399627566 instance=ExtResource("2_b71ab")]
+[node name="building64" parent="internal_environment/NavigationRegion3D/buildings/map_buildings" unique_id=399627566 instance=ExtResource("2_b71ab")]
 transform = Transform3D(0.21526374, 0, 0.97655576, 0, 1, 0, -0.97655576, 0, 0.21526374, 41.734596, 0, -37.99601)
+
+[node name="player_buildings" type="Node3D" parent="internal_environment/NavigationRegion3D/buildings" unique_id=966309169]
+
+[node name="training_camp" parent="internal_environment/NavigationRegion3D/buildings/player_buildings" unique_id=935832712 instance=ExtResource("3_42yok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 76.970955)
 
 [node name="units" type="Node3D" parent="internal_environment" unique_id=1982864698]
 

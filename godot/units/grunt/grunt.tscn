@@ -13,9 +13,9 @@ albedo_color = Color(0.28823128, 0.28823128, 0.28823125, 1)
 material = SubResource("StandardMaterial3D_x4i8g")
 inner_radius = 0.8
 
-[node name="grunt" type="RigidBody3D" unique_id=207045024 groups=["units"]]
-collision_layer = 3
-collision_mask = 3
+[node name="grunt" type="RigidBody3D" unique_id=207045024 groups=["selectable", "units"]]
+collision_layer = 7
+collision_mask = 7
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -29,8 +29,10 @@ mesh = SubResource("CapsuleMesh_udx1v")
 skeleton = NodePath("")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=900465239]
+path_desired_distance = 3.0
 path_height_offset = -0.5
 avoidance_priority = 0.3
+debug_enabled = true
 
 [node name="selection_ring" type="MeshInstance3D" parent="." unique_id=1026674825]
 transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, -0.99340415, 0)

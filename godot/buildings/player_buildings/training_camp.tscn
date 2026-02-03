@@ -8,14 +8,29 @@ size = Vector3(3, 2, 3)
 [sub_resource type="BoxMesh" id="BoxMesh_b1bav"]
 size = Vector3(3, 2, 3)
 
-[node name="training_camp" type="StaticBody3D" unique_id=935832712]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4i8g"]
+albedo_color = Color(0.28823128, 0.28823128, 0.28823125, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_35biu"]
+material = SubResource("StandardMaterial3D_x4i8g")
+inner_radius = 0.8
+
+[node name="training_camp" type="StaticBody3D" unique_id=935832712 groups=["selectable"]]
+collision_layer = 5
 script = ExtResource("1_35biu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1400660186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_22a1e")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263457669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_b1bav")
 
 [node name="spawnpoint" type="Node3D" parent="." unique_id=441742013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.0680847)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3.0680847)
+
+[node name="selection_ring" type="MeshInstance3D" parent="." unique_id=381942074]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 3, 0, 0, 0)
+visible = false
+mesh = SubResource("TorusMesh_35biu")

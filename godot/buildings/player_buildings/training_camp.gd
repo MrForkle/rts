@@ -3,17 +3,18 @@ extends StaticBody3D
 var actions = {
 	"spawn_grunt" : {
 		"display_name" : "Train Grunt",
-		"function" : spawn_unit
+		"function" : spawn_grunt
 	}
 }
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+func spawn_grunt(unit):
+	get_tree().get_root().get_node("main").spawn_unit(unit,$spawnpoint.global_position)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func select():
+	add_to_group("selected")
+	print("selected")
+	$selection_ring.show()
 
-func spawn_unit(unit):
-	pass
+func deselect():
+	remove_from_group("selected")
+	$selection_ring.hide()

@@ -42,11 +42,11 @@ func select_bodies():
 	if selection_rect.size == Vector2.ZERO:
 		return
 	
-	for unit in get_tree().get_nodes_in_group("selected"):
-		unit.deselect()
+	for selectable in get_tree().get_nodes_in_group("selected"):
+		selectable.deselect()
 		
-	for unit in get_tree().get_nodes_in_group("units"):
-		var world_pos = unit.global_transform.origin
+	for selectable in get_tree().get_nodes_in_group("selectable"):
+		var world_pos = selectable.global_transform.origin
 		var screen_pos = camera. unproject_position(world_pos)
 		if selection_rect.has_point(screen_pos):
-			unit.select()
+			selectable.select()

@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://dokjd721bmqap"]
-
-[node name="base_unit" type="Node2D"]
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]

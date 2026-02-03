@@ -4,6 +4,9 @@ extends RigidBody3D
 @onready var navigation_agent: NavigationAgent3D = get_node("NavigationAgent3D")
 var physics_delta: float
 var max_velocity := 10
+var properties := {
+	"display_name" : "Grunt"
+}
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
@@ -24,11 +27,11 @@ func _physics_process(delta):
 	var new_velocity: Vector3 = global_position.direction_to(next_path_position) * movement_speed
 #	if linear_velocity.length() >= max_velocity:
 #		return
-#	apply_central_force(new_velocity*300)
+#	apply_central_force(new_velocity*1000)
 	if navigation_agent.avoidance_enabled:
 		navigation_agent.set_velocity(new_velocity)
-#	else:
-#		_on_velocity_computed(new_velocity)
+	else:
+		_on_velocity_computed(new_velocity)
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	global_position = global_position.move_toward(global_position + safe_velocity, physics_delta * movement_speed)

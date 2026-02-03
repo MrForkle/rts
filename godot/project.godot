@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="rts"
-run/main_scene="uid://dnftc8r5rchjn"
+run/main_scene="uid://cpjrnq5r6dy50"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -32,6 +32,7 @@ window/size/viewport_height=1080
 
 selected="the group of units that has been selected"
 units="a group with all units"
+selectable="a list of things that can be selected"
 
 [input]
 
@@ -69,4 +70,5 @@ rotate_right={
 [layer_names]
 
 3d_physics/layer_2="unit_hitboxes"
+3d_physics/layer_3="selection_hitboxes"
 3d_physics/layer_32="camera_height_adjustment"
