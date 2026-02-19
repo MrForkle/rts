@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://cpjrnq5r6dy50"]
 
 [ext_resource type="Script" uid="uid://b6pkqdky1tgxm" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dltxy7ln2fanu" path="res://action_manager.gd" id="2_0xm2m"]
 
 [node name="main" type="Node" unique_id=2132573503]
 script = ExtResource("1_ig7tw")
 
 [node name="map_parent" type="Node" parent="." unique_id=1123667010]
+
+[node name="gui_parent" type="Node" parent="." unique_id=240991847]
+
+[node name="action_manager" type="Node" parent="." unique_id=758009165]
+script = ExtResource("2_0xm2m")

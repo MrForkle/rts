@@ -50,3 +50,4 @@ func select_bodies():
 		var screen_pos = camera. unproject_position(world_pos)
 		if selection_rect.has_point(screen_pos):
 			selectable.select()
+	get_tree().get_root().get_node("main").emit_signal("selected_group_updated")

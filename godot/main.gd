@@ -1,13 +1,11 @@
 extends Node
 
+@warning_ignore("unused_signal")
+signal selected_group_updated
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$map_parent.add_child(load("uid://dnftc8r5rchjn").instantiate())
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	$gui_parent.add_child(load("uid://cwl2s6wqnn8oo").instantiate())
 
 func spawn_unit(unit_id,position):
 	var unit = load(unit_id)

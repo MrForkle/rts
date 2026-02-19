@@ -1,6 +1,6 @@
 extends StaticBody3D
 
-var actions = {
+var actions := {
 	"spawn_grunt" : {
 		"display_name" : "Train Grunt",
 		"function" : spawn_grunt
@@ -12,7 +12,6 @@ func spawn_grunt(unit):
 
 func select():
 	add_to_group("selected")
-	print("selected")
 	$selection_ring.show()
 
 func deselect():

@@ -32,9 +32,7 @@ skeleton = NodePath("")
 path_desired_distance = 3.0
 path_height_offset = -0.5
 avoidance_priority = 0.3
-debug_enabled = true
 
 [node name="selection_ring" type="MeshInstance3D" parent="." unique_id=1026674825]
 transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, -0.99340415, 0)
-visible = false
 mesh = SubResource("TorusMesh_udx1v")

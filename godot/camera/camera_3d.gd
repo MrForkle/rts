@@ -27,5 +27,7 @@ func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			if event.pressed:
-				for unit in get_tree().get_nodes_in_group("selected"):
-					unit.set_movement_target(shoot_ray(get_viewport().get_mouse_position())["position"])
+				var target_position = shoot_ray(get_viewport().get_mouse_position())["position"]
+				var action = move_action.new()
+				action.position = target_position
+				get_tree().get_root().get_node("main/action_manager").apply_action(action)

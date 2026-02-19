@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnftc8r5rchjn"]
 
 [ext_resource type="PackedScene" uid="uid://cag3r0bbylbaj" path="res://camera/camera.tscn" id="1_6slyc"]
-[ext_resource type="PackedScene" uid="uid://drutlhh4ocpcb" path="res://maps/map_assets/building.tscn" id="2_b71ab"]
+[ext_resource type="PackedScene" uid="uid://drutlhh4ocpcb" path="res://map_assets/building.tscn" id="2_b71ab"]
 [ext_resource type="PackedScene" uid="uid://cwwsvbphgevmw" path="res://buildings/player_buildings/training_camp.tscn" id="3_42yok"]
 [ext_resource type="PackedScene" uid="uid://k602eakjvsn" path="res://units/grunt/grunt.tscn" id="3_pwco0"]
 

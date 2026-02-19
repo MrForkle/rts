@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cwl2s6wqnn8oo"]
+
+[ext_resource type="Script" uid="uid://cb32o4lxncfqa" path="res://gui/menu.gd" id="1_reecx"]
+[ext_resource type="Script" uid="uid://bjgjloqwcppc0" path="res://gui/load_level_menu.gd" id="2_xkvi0"]
+
+[node name="Control" type="Control" unique_id=1889589262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="game_name" type="Label" parent="." unique_id=1153698217]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 272.0
+offset_top = 180.0
+offset_right = -292.0
+offset_bottom = -445.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Yeah there should be a game name here but we don't have one so here I am"
+horizontal_alignment = 1
+
+[node name="main_menu" type="PanelContainer" parent="." unique_id=2066035941]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -33.0
+offset_right = 75.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_reecx")
+
+[node name="MarginContainer" type="MarginContainer" parent="main_menu" unique_id=1007631150]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main_menu/MarginContainer" unique_id=1502217161]
+layout_mode = 2
+
+[node name="load_map_button" type="Button" parent="main_menu/MarginContainer/VBoxContainer" unique_id=486523274]
+layout_mode = 2
+text = "Load Map"
+
+[node name="exit_button" type="Button" parent="main_menu/MarginContainer/VBoxContainer" unique_id=1915709423]
+layout_mode = 2
+text = "Exit"
+
+[node name="load_level_menu" type="PanelContainer" parent="." unique_id=239105057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 475.0
+offset_top = 206.0
+offset_right = -637.0
+offset_bottom = -402.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_xkvi0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="load_level_menu" unique_id=1233791077]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="load_level_menu/VBoxContainer" unique_id=1328568422]
+layout_mode = 2
+text = "Load Test Map"
+
+[connection signal="pressed" from="main_menu/MarginContainer/VBoxContainer/load_map_button" to="main_menu" method="_on_load_map_button_pressed"]
+[connection signal="pressed" from="main_menu/MarginContainer/VBoxContainer/exit_button" to="main_menu" method="_on_exit_button_pressed"]
+[connection signal="pressed" from="load_level_menu/VBoxContainer/Button" to="load_level_menu" method="_on_button_pressed"]
