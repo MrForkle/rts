@@ -3,10 +3,10 @@ extends Node
 func get_position():
 	return Vector3(0,0,0)
 
-func apply_action(action,action_args = []):
-	print(action)
+func apply_action(action):
+	var add
 	if Input.is_action_pressed("shift"):
-		action.add = true
+		add = true
 	else:
-		action.add = false
-	get_tree().call_group("selected","apply_action",action)
+		add = false
+	get_tree().call_group("selected","add_action",action,add)

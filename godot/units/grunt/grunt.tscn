@@ -13,6 +13,8 @@ albedo_color = Color(0.28823128, 0.28823128, 0.28823125, 1)
 material = SubResource("StandardMaterial3D_x4i8g")
 inner_radius = 0.8
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r4npp"]
+
 [node name="grunt" type="RigidBody3D" unique_id=207045024 groups=["selectable", "units"]]
 collision_layer = 7
 collision_mask = 7
@@ -20,6 +22,7 @@ axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_x4i8g")
+movement_speed = 4.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=159292519]
 shape = SubResource("CapsuleShape3D_udx1v")
@@ -29,10 +32,15 @@ mesh = SubResource("CapsuleMesh_udx1v")
 skeleton = NodePath("")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=900465239]
-path_desired_distance = 3.0
+target_desired_distance = 1.5
 path_height_offset = -0.5
 avoidance_priority = 0.3
 
 [node name="selection_ring" type="MeshInstance3D" parent="." unique_id=1026674825]
-transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, -0.99340415, 0)
+transform = Transform3D(1, 0, 0, 0, 0.01, 0, 0, 0, 1, 0, -0.85758775, 0)
 mesh = SubResource("TorusMesh_udx1v")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1358562483]
+transform = Transform3D(0.22065525, 0, 0, 0, -2.2857261e-08, -0.2206552, 0, 0.52291316, -9.645145e-09, -0.7754416, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_r4npp")

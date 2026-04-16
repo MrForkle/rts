@@ -7,6 +7,8 @@ func _ready() -> void:
 	get_tree().get_root().get_node("main").connect("selected_group_updated",update_usable_actions)
 
 func update_usable_actions():
+	return
+	@warning_ignore("unreachable_code")
 	usable_actions = []
 	for selectable in get_tree().get_nodes_in_group("selected"):
 		for action in selectable.actions:

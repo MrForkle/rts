@@ -1,0 +1,74 @@
+class_name unit_base extends RigidBody3D
+
+var action_list := []
+var physics_delta: float
+@export var max_velocity := 10
+@export var movement_speed: float
+var navigation_agent
+var team := 0
+
+func _ready() -> void:
+	navigation_agent = get_node("NavigationAgent3D")
+	$selection_ring.hide()
+	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+	var action = move_action.new()
+	action.target_position = Vector3(0,0,0)
+	action.navigation_agent = navigation_agent
+	add_action(action,false)
+
+func _physics_process(delta):
+	if action_list != []:
+		action_list[0]._process(delta)
+	
+	# Save the delta for use in _on_velocity_computed.
+	physics_delta = delta
+	# Do not query when the map has never synchronized and is empty.
+	if NavigationServer3D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
+		return
+	if navigation_agent.is_navigation_finished():
+		return
+	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+	var new_velocity: Vector3 = global_position.direction_to(next_path_position) * movement_speed
+	if navigation_agent.avoidance_enabled:
+		navigation_agent.set_velocity(new_velocity)
+	else:
+		_on_velocity_computed(new_velocity)
+
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
+	global_position = global_position.move_toward(global_position + safe_velocity, physics_delta * movement_speed)
+
+func select():
+	add_to_group("selected")
+	$selection_ring.show()
+
+func deselect():
+	remove_from_group("selected")
+	$selection_ring.hide()
+
+func add_action(action,add):
+#	action = action.duplicate()
+	var call_action = false
+	if action_list == [] or add == false:
+		call_action = true
+	action.owner_units.append(self)
+	if add:
+		action_list.append(action)
+	else:
+		action_list = [action]
+	print(action_list)
+	if call_action:
+		call_next_action()
+
+func call_next_action():
+	var action = action_list[0]
+	if action.display_name == "move":
+		action.navigation_agents.append(navigation_agent)
+	action.apply()
+
+func action_completed():
+	print("calling")
+	action_list.pop_at(0)
+	if action_list == []:
+		print("action list empty")
+		return
+	call_next_action()
