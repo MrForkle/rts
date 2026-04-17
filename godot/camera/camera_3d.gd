@@ -28,5 +28,6 @@ func _input(event):
 			if event.pressed:
 				var target_position = shoot_ray(get_viewport().get_mouse_position())["position"]
 				var action = move_action.new()
+				action.team = get_parent().team
 				action.target_position = target_position
 				get_tree().get_root().get_node("main/action_manager").apply_action(action)

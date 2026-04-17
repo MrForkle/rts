@@ -5,6 +5,7 @@ var navigation_agents := []
 var display_name : String = "move"
 var executing := false
 var owner_units := []
+var team := 0
 
 func apply():
 	executing = true

@@ -46,7 +46,8 @@ func deselect():
 	$selection_ring.hide()
 
 func add_action(action,add):
-#	action = action.duplicate()
+	if action.team != team:
+		return
 	var call_action = false
 	if action_list == [] or add == false:
 		call_action = true
