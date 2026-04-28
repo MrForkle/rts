@@ -22,6 +22,8 @@ func _input(event):
 			else:
 				dragging = false
 				$ColorRect.visible = false
+				end_pos = get_viewport().get_mouse_position()
+				update_selection_box()
 				select_bodies()
 	elif event is InputEventMouseMotion and dragging:
 		end_pos = get_viewport().get_mouse_position()
@@ -38,16 +40,38 @@ func project_point_to_plane(point: Vector3, plane_origin: Vector3, plane_normal:
 	return point - plane_normal * distance
 
 func select_bodies():
-	
-	if selection_rect.size == Vector2.ZERO:
+	if selection_rect.size.length() < 16:
+		select_unit_at_mouse(end_pos)
 		return
 	
-	for selectable in get_tree().get_nodes_in_group("selected"):
-		selectable.deselect()
+	if not Input.is_action_pressed("shift"):
+		for selectable in get_tree().get_nodes_in_group("selected"):
+			selectable.deselect()
 		
 	for selectable in get_tree().get_nodes_in_group("selectable"):
 		var world_pos = selectable.global_transform.origin
-		var screen_pos = camera. unproject_position(world_pos)
+		var screen_pos = camera.unproject_position(world_pos)
 		if selection_rect.has_point(screen_pos):
 			selectable.select()
+	get_tree().get_root().get_node("main").emit_signal("selected_group_updated")
+
+func select_unit_at_mouse(mouse_pos: Vector2) -> void:
+	var from: Vector3 = camera.project_ray_origin(mouse_pos)
+	var normal: Vector3 = camera.project_ray_normal(mouse_pos)
+	
+	var space_state: PhysicsDirectSpaceState3D = camera.get_world_3d().direct_space_state
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + normal * 1000)
+	query.collide_with_areas = true
+	
+	var result: Dictionary = space_state.intersect_ray(query)
+	
+	if not Input.is_action_pressed("shift"):
+		for selectable in get_tree().get_nodes_in_group("selected"):
+			selectable.deselect()
+	
+	if result:
+		var hit_body: Node3D = result.get("collider")
+		if hit_body and hit_body.is_in_group("selectable"):
+			hit_body.select()
+			
 	get_tree().get_root().get_node("main").emit_signal("selected_group_updated")

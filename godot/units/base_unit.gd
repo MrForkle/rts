@@ -1,25 +1,23 @@
 class_name unit_base extends RigidBody3D
 
 var action_list := []
+var targets := []
 var physics_delta: float
 @export var max_velocity := 10
-@export var movement_speed: float
-var navigation_agent
+@export var movement_speed := 4.0
+@export var max_health := 100
+var current_health := 0
+var navigation_agent : NavigationAgent3D
 var team := 0
 
 func _ready() -> void:
+	#setup
+	current_health = max_health
 	navigation_agent = get_node("NavigationAgent3D")
 	$selection_ring.hide()
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
-	var action = move_action.new()
-	action.target_position = Vector3(0,0,0)
-	action.navigation_agent = navigation_agent
-	add_action(action,false)
 
 func _physics_process(delta):
-	if action_list != []:
-		action_list[0]._process(delta)
-	
 	# Save the delta for use in _on_velocity_computed.
 	physics_delta = delta
 	# Do not query when the map has never synchronized and is empty.
@@ -46,8 +44,6 @@ func deselect():
 	$selection_ring.hide()
 
 func add_action(action,add):
-	if action.team != team:
-		return
 	var call_action = false
 	if action_list == [] or add == false:
 		call_action = true
@@ -55,6 +51,10 @@ func add_action(action,add):
 	if add:
 		action_list.append(action)
 	else:
+		for old_action in action_list:
+			old_action.owner_units.erase(self)
+			if old_action.display_name == "move":
+				old_action.navigation_agents.erase(navigation_agent)
 		action_list = [action]
 	print(action_list)
 	if call_action:
@@ -73,3 +73,8 @@ func action_completed():
 		print("action list empty")
 		return
 	call_next_action()
+
+func take_damage(amount):
+	#apply modifiers
+	
+	current_health -= amount

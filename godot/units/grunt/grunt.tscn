@@ -15,14 +15,20 @@ inner_radius = 0.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r4npp"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_r4npp"]
+radius = 15.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ebexe"]
+radius = 0.1
+height = 1.25
+
 [node name="grunt" type="RigidBody3D" unique_id=207045024 groups=["selectable", "units"]]
-collision_layer = 7
+collision_layer = 263
 collision_mask = 7
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_x4i8g")
-movement_speed = 4.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=159292519]
 shape = SubResource("CapsuleShape3D_udx1v")
@@ -44,3 +50,32 @@ mesh = SubResource("TorusMesh_udx1v")
 transform = Transform3D(0.22065525, 0, 0, 0, -2.2857261e-08, -0.2206552, 0, 0.52291316, -9.645145e-09, -0.7754416, 0, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_r4npp")
+
+[node name="weapons" type="Node3D" parent="." unique_id=104752264]
+
+[node name="gun" type="Node3D" parent="weapons" unique_id=1597034034]
+
+[node name="gun_range" type="Area3D" parent="weapons/gun" unique_id=783822281]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="weapons/gun/gun_range" unique_id=1027888819]
+shape = SubResource("SphereShape3D_r4npp")
+
+[node name="gun_timer" type="Timer" parent="weapons/gun" unique_id=212705537]
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="weapons/gun" unique_id=2116345517]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.7157564, 0, 0)
+mesh = SubResource("CapsuleMesh_ebexe")
+skeleton = NodePath("../gun_range")
+
+[node name="bullet_spawn_point" type="Node3D" parent="weapons/gun" unique_id=1558063465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7236184, 0, 0.6739507)
+
+[node name="target" type="Node3D" parent="weapons/gun/bullet_spawn_point" unique_id=1634880600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[connection signal="body_entered" from="weapons/gun/gun_range" to="." method="_on_gun_range_body_entered"]
+[connection signal="body_exited" from="weapons/gun/gun_range" to="." method="_on_gun_range_body_exited"]
+[connection signal="timeout" from="weapons/gun/gun_timer" to="." method="_on_gun_timeout"]

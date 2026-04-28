@@ -10,3 +10,4 @@ func apply_action(action):
 	else:
 		add = false
 	get_tree().call_group("selected","add_action",action,add)
+	add_child(action)

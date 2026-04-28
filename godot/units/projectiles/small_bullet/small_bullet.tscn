@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cbg74faprvwyp"]
+
+[ext_resource type="Script" uid="uid://xrs2hvbqivjv" path="res://units/projectiles/small_bullet/small_bullet.gd" id="1_ge6et"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_od2ts"]
+radius = 0.05
+height = 0.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ge6et"]
+radius = 0.05
+height = 0.2
+
+[node name="small_bullet" type="RigidBody3D" unique_id=250142143]
+script = ExtResource("1_ge6et")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1332951195]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_od2ts")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1384096283]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_ge6et")
+
+[node name="despawn_timer" type="Timer" parent="." unique_id=1797967240]
+wait_time = 3.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_timer_timeout"]

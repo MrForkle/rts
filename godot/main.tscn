@@ -12,3 +12,5 @@ script = ExtResource("1_ig7tw")
 
 [node name="action_manager" type="Node" parent="." unique_id=758009165]
 script = ExtResource("2_0xm2m")
+
+[node name="bullet_root" type="Node" parent="." unique_id=559395770]
